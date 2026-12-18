@@ -21,8 +21,10 @@ jobs:
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
       - run: npm ci --ignore-scripts
       - run: npm run package
-      - name: Create the GitHub release
-        run: gh release create "$GITHUB_REF_NAME" ./*.vsix --generate-notes
+      - name: Add the file to the GitHub release, creating it if needed
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" ./*.vsix --clobber
       - name: Publish to the VS Code Marketplace
         if: env.VSCE_PAT != ''
         run: npx vsce publish --packagePath ./*.vsix
