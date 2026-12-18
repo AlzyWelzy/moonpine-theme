@@ -1,0 +1,200 @@
+{
+  "name": "moonpine-theme",
+  "displayName": "Moonpine Theme",
+  "description": "A calm, free and open source theme with sixteen variants, custom accents and matching file and toolbar icons.",
+  "version": "1.0.0",
+  "publisher": "moonpine",
+  "license": "0BSD",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amit-rajpoot/moonpine-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amit-rajpoot/moonpine-theme/issues"
+  },
+  "homepage": "https://github.com/amit-rajpoot/moonpine-theme#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "light",
+    "high contrast",
+    "icon-theme",
+    "product-icon-theme"
+  ],
+  "icon": "media/logo.png",
+  "galleryBanner": {
+    "color": "#171823",
+    "theme": "dark"
+  },
+  "main": "./src/extension.js",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Moonpine Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-night.json"
+      },
+      {
+        "label": "Moonpine Night High Contrast",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-night-high-contrast.json"
+      },
+      {
+        "label": "Moonpine Onyx",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-onyx.json"
+      },
+      {
+        "label": "Moonpine Onyx High Contrast",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-onyx-high-contrast.json"
+      },
+      {
+        "label": "Moonpine Forest",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-forest.json"
+      },
+      {
+        "label": "Moonpine Forest High Contrast",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-forest-high-contrast.json"
+      },
+      {
+        "label": "Moonpine Lagoon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-lagoon.json"
+      },
+      {
+        "label": "Moonpine Lagoon High Contrast",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-lagoon-high-contrast.json"
+      },
+      {
+        "label": "Moonpine Plum",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-plum.json"
+      },
+      {
+        "label": "Moonpine Plum High Contrast",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-plum-high-contrast.json"
+      },
+      {
+        "label": "Moonpine Ember",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-ember.json"
+      },
+      {
+        "label": "Moonpine Ember High Contrast",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonpine-ember-high-contrast.json"
+      },
+      {
+        "label": "Moonpine Dawn",
+        "uiTheme": "vs",
+        "path": "./themes/moonpine-dawn.json"
+      },
+      {
+        "label": "Moonpine Dawn High Contrast",
+        "uiTheme": "vs",
+        "path": "./themes/moonpine-dawn-high-contrast.json"
+      },
+      {
+        "label": "Moonpine Parchment",
+        "uiTheme": "vs",
+        "path": "./themes/moonpine-parchment.json"
+      },
+      {
+        "label": "Moonpine Parchment High Contrast",
+        "uiTheme": "vs",
+        "path": "./themes/moonpine-parchment-high-contrast.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "moonpine-icons",
+        "label": "Moonpine Icons",
+        "path": "./icons/moonpine-icons.json",
+        "_watch": true
+      },
+      {
+        "id": "moonpine-icons-outlined",
+        "label": "Moonpine Icons Outlined",
+        "path": "./icons/moonpine-icons-outlined.json",
+        "_watch": true
+      },
+      {
+        "id": "moonpine-icons-no-arrows",
+        "label": "Moonpine Icons (No Arrows)",
+        "path": "./icons/moonpine-icons-no-arrows.json",
+        "_watch": true
+      },
+      {
+        "id": "moonpine-icons-outlined-no-arrows",
+        "label": "Moonpine Icons Outlined (No Arrows)",
+        "path": "./icons/moonpine-icons-outlined-no-arrows.json",
+        "_watch": true
+      }
+    ],
+    "commands": [
+      {
+        "command": "moonpine.customize",
+        "title": "Customize",
+        "category": "Moonpine"
+      },
+      {
+        "command": "moonpine.selectAccent",
+        "title": "Select Accent Color",
+        "category": "Moonpine"
+      },
+      {
+        "command": "moonpine.matchIcons",
+        "title": "Use Matching Icons",
+        "category": "Moonpine"
+      },
+      {
+        "command": "moonpine.reset",
+        "title": "Reset Customizations",
+        "category": "Moonpine"
+      }
+    ],
+    "productIconThemes": [
+      {
+        "id": "moonpine-ui",
+        "label": "Moonpine UI",
+        "path": "./product-icons/moonpine-ui.json"
+      },
+      {
+        "id": "moonpine-ui-solid",
+        "label": "Moonpine UI Solid",
+        "path": "./product-icons/moonpine-ui-solid.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm test",
+    "package": "npm run check && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@phosphor-icons/web": "^2.1.2",
+    "@vscode/codicons": "^0.0.46-24",
+    "@vscode/vsce": "^3.0.0",
+    "material-icon-theme": "5.41.0",
+    "ovsx": "^1.0.0"
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}

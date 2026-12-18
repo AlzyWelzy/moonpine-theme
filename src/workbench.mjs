@@ -1,0 +1,120 @@
+import { alpha as a } from './color.mjs';
+
+/** Colors that follow the accent. The Customize menu overrides exactly these keys. */
+export function accentColors(p, accent) {
+  return {
+    'focusBorder': a(accent, 0.5),
+    'textLink.foreground': accent,
+    'textLink.activeForeground': accent,
+    'selection.background': a(accent, 0.3),
+    'progressBar.background': accent,
+    'button.background': accent,
+    'button.foreground': p.onAccent,
+    'button.hoverBackground': a(accent, 0.85),
+    'badge.background': accent,
+    'badge.foreground': p.onAccent,
+    'activityBar.activeBorder': accent,
+    'activityBarBadge.background': accent,
+    'activityBarBadge.foreground': p.onAccent,
+    'activityBarTop.activeBorder': accent,
+    'tab.activeBorder': accent,
+    'panelTitle.activeBorder': accent,
+    'list.highlightForeground': accent,
+    'list.focusHighlightForeground': accent,
+    'list.activeSelectionIconForeground': accent,
+    'pickerGroup.foreground': accent,
+    'editorCursor.foreground': accent,
+    'terminalCursor.foreground': accent,
+    'editor.selectionBackground': a(accent, p.type === 'dark' ? 0.26 : 0.2),
+    'editor.findMatchBorder': accent,
+    'editorSuggestWidget.highlightForeground': accent,
+    'editorSuggestWidget.focusHighlightForeground': accent,
+    'editorLink.activeForeground': accent,
+    'sash.hoverBorder': a(accent, 0.6),
+    'inputOption.activeBorder': accent,
+    'inputOption.activeBackground': a(accent, 0.2),
+    'statusBarItem.remoteBackground': accent,
+    'statusBarItem.remoteForeground': p.onAccent,
+    'settings.modifiedItemIndicator': accent,
+    'notificationLink.foreground': accent,
+    'extensionButton.prominentBackground': accent,
+    'extensionButton.prominentForeground': p.onAccent,
+    'extensionButton.prominentHoverBackground': a(accent, 0.85),
+    'breadcrumb.activeSelectionForeground': accent,
+    'editorLineNumber.activeForeground': accent,
+    'notebook.focusedCellBorder': a(accent, 0.6),
+    'peekView.border': a(accent, 0.6),
+  };
+}
+
+export function workbench(p) {
+  const c = p.colors, dark = p.type === 'dark', none = '#00000000';
+  const hover = a(p.muted, dark ? 0.22 : 0.16), select = a(p.muted, dark ? 0.36 : 0.26);
+  const shadow = a('#000000', dark ? 0.35 : 0.12);
+  return {
+    'foreground': p.text, 'disabledForeground': p.comment, 'descriptionForeground': p.subtle, 'errorForeground': c.rose, 'icon.foreground': p.subtle,
+    'widget.shadow': shadow, 'widget.border': p.line, 'scrollbar.shadow': shadow, 'contrastBorder': none, 'window.activeBorder': p.line, 'window.inactiveBorder': p.line,
+    'textBlockQuote.background': p.raised, 'textBlockQuote.border': p.line, 'textCodeBlock.background': p.raised, 'textPreformat.foreground': c.amber, 'textPreformat.background': p.raised, 'textSeparator.foreground': p.line,
+    'toolbar.hoverBackground': hover, 'toolbar.activeBackground': select,
+    'button.secondaryBackground': p.overlay, 'button.secondaryForeground': p.text, 'button.secondaryHoverBackground': p.line, 'button.border': none,
+    'checkbox.background': p.raised, 'checkbox.foreground': p.text, 'checkbox.border': p.line,
+    'dropdown.background': p.raised, 'dropdown.foreground': p.text, 'dropdown.border': p.line, 'dropdown.listBackground': p.overlay,
+    'input.background': p.raised, 'input.foreground': p.text, 'input.border': p.line, 'input.placeholderForeground': p.comment, 'inputOption.activeForeground': p.bright, 'inputOption.hoverBackground': hover,
+    'inputValidation.errorBackground': p.overlay, 'inputValidation.errorBorder': c.rose, 'inputValidation.warningBackground': p.overlay, 'inputValidation.warningBorder': c.amber, 'inputValidation.infoBackground': p.overlay, 'inputValidation.infoBorder': c.sky,
+    'scrollbarSlider.background': a(p.muted, 0.35), 'scrollbarSlider.hoverBackground': a(p.muted, 0.55), 'scrollbarSlider.activeBackground': a(p.muted, 0.75),
+    'list.activeSelectionBackground': select, 'list.activeSelectionForeground': p.bright, 'list.inactiveSelectionBackground': hover, 'list.inactiveSelectionForeground': p.text, 'list.hoverBackground': hover, 'list.hoverForeground': p.text, 'list.focusBackground': select, 'list.focusForeground': p.bright, 'list.focusOutline': none, 'list.dropBackground': select, 'list.errorForeground': c.rose, 'list.warningForeground': c.amber, 'list.invalidItemForeground': c.rose, 'list.deemphasizedForeground': p.comment,
+    'listFilterWidget.background': p.overlay, 'listFilterWidget.outline': p.line, 'listFilterWidget.noMatchesOutline': c.rose, 'tree.indentGuidesStroke': p.line, 'tree.inactiveIndentGuidesStroke': a(p.line, 0.5),
+    'activityBar.background': p.sunken, 'activityBar.foreground': p.text, 'activityBar.inactiveForeground': p.comment, 'activityBar.border': none, 'activityBarTop.foreground': p.text, 'activityBarTop.inactiveForeground': p.comment,
+    'sideBar.background': p.sunken, 'sideBar.foreground': p.subtle, 'sideBar.border': none, 'sideBarTitle.foreground': p.text, 'sideBarSectionHeader.background': none, 'sideBarSectionHeader.foreground': p.text, 'sideBarSectionHeader.border': none, 'sideBarStickyScroll.background': p.sunken,
+    'editorGroup.border': p.line, 'editorGroup.dropBackground': a(p.muted, 0.3), 'editorGroupHeader.tabsBackground': p.sunken, 'editorGroupHeader.noTabsBackground': p.bg, 'editorGroupHeader.tabsBorder': none,
+    'tab.activeBackground': p.bg, 'tab.activeForeground': p.bright, 'tab.inactiveBackground': p.sunken, 'tab.inactiveForeground': p.comment, 'tab.unfocusedActiveForeground': p.subtle, 'tab.unfocusedInactiveForeground': p.comment, 'tab.hoverBackground': p.raised, 'tab.hoverForeground': p.text, 'tab.border': none, 'tab.unfocusedActiveBorder': p.line, 'tab.activeModifiedBorder': c.amber, 'tab.lastPinnedBorder': p.line,
+    'breadcrumb.background': p.bg, 'breadcrumb.foreground': p.comment, 'breadcrumb.focusForeground': p.text, 'breadcrumbPicker.background': p.overlay,
+    'editor.background': p.bg, 'editor.foreground': p.text, 'editorLineNumber.foreground': a(p.muted, 0.9),
+    'editor.lineHighlightBackground': a(p.muted, 0.1), 'editor.lineHighlightBorder': none, 'editor.inactiveSelectionBackground': a(p.muted, 0.28), 'editor.selectionHighlightBackground': a(p.muted, 0.28), 'editor.wordHighlightBackground': a(c.sky, 0.16), 'editor.wordHighlightStrongBackground': a(c.orchid, 0.18), 'editor.rangeHighlightBackground': a(p.muted, 0.15),
+    'editor.findMatchBackground': a(c.amber, 0.32), 'editor.findMatchHighlightBackground': a(c.amber, 0.17), 'editor.findRangeHighlightBackground': a(p.muted, 0.18), 'editor.hoverHighlightBackground': a(p.muted, 0.2), 'editor.foldBackground': a(p.muted, 0.12),
+    'editorWhitespace.foreground': a(p.muted, 0.5), 'editorIndentGuide.background1': p.line, 'editorIndentGuide.activeBackground1': p.muted, 'editorRuler.foreground': p.line, 'editorCodeLens.foreground': p.comment, 'editorInlayHint.foreground': p.comment, 'editorInlayHint.background': a(p.muted, 0.12), 'editorGhostText.foreground': p.comment, 'editorLightBulb.foreground': c.amber, 'editorStickyScroll.background': p.bg, 'editorStickyScrollHover.background': p.raised,
+    'editorBracketMatch.background': a(p.muted, 0.3), 'editorBracketMatch.border': p.muted, 'editorBracketHighlight.foreground1': c.sky, 'editorBracketHighlight.foreground2': c.orchid, 'editorBracketHighlight.foreground3': c.amber, 'editorBracketHighlight.foreground4': c.mint, 'editorBracketHighlight.foreground5': c.iris, 'editorBracketHighlight.foreground6': c.coral, 'editorBracketHighlight.unexpectedBracket.foreground': c.rose,
+    'editorError.foreground': c.rose, 'editorWarning.foreground': c.amber, 'editorInfo.foreground': c.sky, 'editorHint.foreground': c.mint, 'problemsErrorIcon.foreground': c.rose, 'problemsWarningIcon.foreground': c.amber, 'problemsInfoIcon.foreground': c.sky,
+    'editorGutter.background': p.bg, 'editorGutter.addedBackground': c.leaf, 'editorGutter.modifiedBackground': c.sky, 'editorGutter.deletedBackground': c.rose, 'editorGutter.foldingControlForeground': p.comment,
+    'editorOverviewRuler.border': none, 'editorOverviewRuler.errorForeground': c.rose, 'editorOverviewRuler.warningForeground': c.amber, 'editorOverviewRuler.infoForeground': c.sky, 'editorOverviewRuler.addedForeground': a(c.leaf, 0.6), 'editorOverviewRuler.modifiedForeground': a(c.sky, 0.6), 'editorOverviewRuler.deletedForeground': a(c.rose, 0.6), 'editorOverviewRuler.findMatchForeground': a(c.amber, 0.6),
+    'editorWidget.background': p.overlay, 'editorWidget.foreground': p.text, 'editorWidget.border': p.line, 'editorHoverWidget.background': p.overlay, 'editorHoverWidget.border': p.line, 'editorHoverWidget.statusBarBackground': p.raised,
+    'editorSuggestWidget.background': p.overlay, 'editorSuggestWidget.border': p.line, 'editorSuggestWidget.foreground': p.text, 'editorSuggestWidget.selectedBackground': select, 'editorSuggestWidget.selectedForeground': p.bright,
+    'editorMarkerNavigation.background': p.overlay, 'debugExceptionWidget.background': p.overlay, 'debugExceptionWidget.border': c.rose,
+    'diffEditor.insertedTextBackground': a(c.leaf, 0.17), 'diffEditor.removedTextBackground': a(c.rose, 0.17), 'diffEditor.insertedLineBackground': a(c.leaf, 0.08), 'diffEditor.removedLineBackground': a(c.rose, 0.08), 'diffEditor.diagonalFill': p.line, 'diffEditor.border': p.line,
+    'merge.currentHeaderBackground': a(c.leaf, 0.35), 'merge.currentContentBackground': a(c.leaf, 0.14), 'merge.incomingHeaderBackground': a(c.sky, 0.35), 'merge.incomingContentBackground': a(c.sky, 0.14),
+    'peekViewEditor.background': p.sunken, 'peekViewEditorGutter.background': p.sunken, 'peekViewResult.background': p.sunken, 'peekViewResult.fileForeground': p.text, 'peekViewResult.lineForeground': p.subtle, 'peekViewResult.selectionBackground': select, 'peekViewResult.selectionForeground': p.bright, 'peekViewTitle.background': p.raised, 'peekViewTitleLabel.foreground': p.bright, 'peekViewTitleDescription.foreground': p.subtle, 'peekViewEditor.matchHighlightBackground': a(c.amber, 0.25), 'peekViewResult.matchHighlightBackground': a(c.amber, 0.25),
+    'panel.background': p.sunken, 'panel.border': p.line, 'panelTitle.activeForeground': p.bright, 'panelTitle.inactiveForeground': p.comment, 'panelInput.border': p.line,
+    'statusBar.background': p.sunken, 'statusBar.foreground': p.subtle, 'statusBar.border': none, 'statusBar.noFolderBackground': p.sunken, 'statusBar.debuggingBackground': c.coral, 'statusBar.debuggingForeground': p.onAccent, 'statusBarItem.hoverBackground': hover, 'statusBarItem.activeBackground': select, 'statusBarItem.errorBackground': c.rose, 'statusBarItem.errorForeground': p.onAccent, 'statusBarItem.warningBackground': c.amber, 'statusBarItem.warningForeground': p.onAccent, 'statusBarItem.prominentBackground': p.overlay, 'statusBarItem.prominentForeground': p.text,
+    'titleBar.activeBackground': p.sunken, 'titleBar.activeForeground': p.text, 'titleBar.inactiveBackground': p.sunken, 'titleBar.inactiveForeground': p.comment, 'titleBar.border': none, 'commandCenter.background': p.bg, 'commandCenter.foreground': p.subtle, 'commandCenter.border': p.line, 'commandCenter.activeBackground': p.raised, 'commandCenter.activeForeground': p.text,
+    'menu.background': p.overlay, 'menu.foreground': p.text, 'menu.selectionBackground': select, 'menu.selectionForeground': p.bright, 'menu.separatorBackground': p.line, 'menu.border': p.line, 'menubar.selectionBackground': hover, 'menubar.selectionForeground': p.bright,
+    'quickInput.background': p.overlay, 'quickInput.foreground': p.text, 'quickInputTitle.background': p.raised, 'quickInputList.focusBackground': select, 'quickInputList.focusForeground': p.bright, 'pickerGroup.border': p.line, 'keybindingLabel.background': p.raised, 'keybindingLabel.foreground': p.text, 'keybindingLabel.border': p.line, 'keybindingLabel.bottomBorder': p.line,
+    'notificationCenter.border': p.line, 'notificationCenterHeader.background': p.raised, 'notificationCenterHeader.foreground': p.text, 'notifications.background': p.overlay, 'notifications.foreground': p.text, 'notifications.border': p.line, 'notificationToast.border': p.line, 'notificationsErrorIcon.foreground': c.rose, 'notificationsWarningIcon.foreground': c.amber, 'notificationsInfoIcon.foreground': c.sky,
+    'gitDecoration.addedResourceForeground': c.leaf, 'gitDecoration.untrackedResourceForeground': c.leaf, 'gitDecoration.modifiedResourceForeground': c.sky, 'gitDecoration.stageModifiedResourceForeground': c.sky, 'gitDecoration.deletedResourceForeground': c.rose, 'gitDecoration.stageDeletedResourceForeground': c.rose, 'gitDecoration.renamedResourceForeground': c.mint, 'gitDecoration.conflictingResourceForeground': c.coral, 'gitDecoration.submoduleResourceForeground': c.iris, 'gitDecoration.ignoredResourceForeground': p.comment,
+    'settings.headerForeground': p.bright, 'settings.textInputBackground': p.raised, 'settings.textInputBorder': p.line, 'settings.dropdownBackground': p.raised, 'settings.dropdownBorder': p.line, 'settings.checkboxBackground': p.raised, 'settings.checkboxBorder': p.line, 'settings.numberInputBackground': p.raised, 'settings.numberInputBorder': p.line, 'settings.focusedRowBackground': hover, 'settings.rowHoverBackground': hover,
+    'minimap.background': p.bg, 'minimap.selectionHighlight': a(p.muted, 0.7), 'minimap.findMatchHighlight': a(c.amber, 0.7), 'minimap.errorHighlight': c.rose, 'minimap.warningHighlight': c.amber, 'minimapSlider.background': a(p.muted, 0.2), 'minimapSlider.hoverBackground': a(p.muted, 0.3), 'minimapSlider.activeBackground': a(p.muted, 0.4), 'minimapGutter.addedBackground': c.leaf, 'minimapGutter.modifiedBackground': c.sky, 'minimapGutter.deletedBackground': c.rose,
+    'debugToolBar.background': p.overlay, 'debugToolBar.border': p.line, 'editor.stackFrameHighlightBackground': a(c.amber, 0.18), 'editor.focusedStackFrameHighlightBackground': a(c.leaf, 0.18), 'debugIcon.breakpointForeground': c.rose, 'debugIcon.startForeground': c.leaf, 'debugIcon.stopForeground': c.rose, 'debugTokenExpression.name': c.sky, 'debugTokenExpression.string': c.leaf, 'debugTokenExpression.number': c.coral, 'debugTokenExpression.boolean': c.coral, 'debugTokenExpression.value': p.subtle, 'debugTokenExpression.error': c.rose,
+    'testing.iconPassed': c.leaf, 'testing.iconFailed': c.rose, 'testing.iconErrored': c.rose, 'testing.iconQueued': c.amber, 'testing.iconSkipped': p.comment, 'testing.runAction': c.leaf,
+    'welcomePage.tileBackground': p.raised, 'welcomePage.tileHoverBackground': p.overlay, 'welcomePage.progress.background': p.raised, 'walkThrough.embeddedEditorBackground': p.sunken,
+    'notebook.cellBorderColor': p.line, 'notebook.cellEditorBackground': p.sunken, 'notebook.selectedCellBackground': a(p.muted, 0.12), 'charts.foreground': p.text, 'charts.lines': p.line, 'charts.red': c.rose, 'charts.blue': c.sky, 'charts.yellow': c.amber, 'charts.orange': c.coral, 'charts.green': c.leaf, 'charts.purple': c.iris,
+    'chat.slashCommandForeground': c.sky, 'chat.slashCommandBackground': a(c.sky, 0.15), 'chat.requestBorder': p.line,
+    'symbolIcon.classForeground': c.amber, 'symbolIcon.functionForeground': c.sky, 'symbolIcon.methodForeground': c.sky, 'symbolIcon.variableForeground': p.text, 'symbolIcon.propertyForeground': c.mint, 'symbolIcon.keywordForeground': c.iris, 'symbolIcon.constantForeground': c.coral, 'symbolIcon.interfaceForeground': c.amber, 'symbolIcon.moduleForeground': c.orchid, 'symbolIcon.enumeratorForeground': c.amber,
+    'terminal.background': p.sunken, 'terminal.foreground': p.text, 'terminal.border': p.line, 'terminal.selectionBackground': a(p.muted, 0.45),
+    'terminal.ansiBlack': dark ? p.line : p.text, 'terminal.ansiRed': c.rose, 'terminal.ansiGreen': c.leaf, 'terminal.ansiYellow': c.amber, 'terminal.ansiBlue': c.sky, 'terminal.ansiMagenta': c.orchid, 'terminal.ansiCyan': c.mint, 'terminal.ansiWhite': dark ? p.text : p.muted,
+    'terminal.ansiBrightBlack': p.comment, 'terminal.ansiBrightRed': c.coral, 'terminal.ansiBrightGreen': c.leaf, 'terminal.ansiBrightYellow': c.amber, 'terminal.ansiBrightBlue': c.iris, 'terminal.ansiBrightMagenta': c.orchid, 'terminal.ansiBrightCyan': c.mint, 'terminal.ansiBrightWhite': dark ? p.bright : p.comment,
+    ...accentColors(p, c[p.accent]),
+  };
+}
+
+/** Extra looks offered in the Customize menu. Only the listed keys change. */
+export function looks(p) {
+  const none = '#00000000';
+  return {
+    borders: {
+      'activityBar.border': p.line, 'sideBar.border': p.line, 'sideBarSectionHeader.border': p.line, 'editorGroupHeader.tabsBorder': p.line,
+      'tab.border': p.line, 'statusBar.border': p.line, 'titleBar.border': p.line, 'panelSectionHeader.border': p.line,
+    },
+    tabContrast: { 'editorGroupHeader.tabsBackground': p.raised, 'tab.inactiveBackground': p.raised, 'tab.hoverBackground': p.overlay },
+    solidLine: { 'editor.lineHighlightBackground': p.raised },
+    noShadows: { 'widget.shadow': none, 'scrollbar.shadow': none },
+  };
+}

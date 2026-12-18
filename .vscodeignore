@@ -1,0 +1,15 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!media/logo.png
+!themes/**
+!icons/**
+!product-icons/**
+!src/extension.js
+!src/customize.js
+!src/data.json
+!src/folders.js
+!src/folder-colors.json

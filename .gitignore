@@ -1,0 +1,7 @@
+node_modules/
+themes/
+icons/
+product-icons/
+src/data.json
+src/folder-colors.json
+*.vsix
