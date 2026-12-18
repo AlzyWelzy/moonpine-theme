@@ -52,7 +52,7 @@ You need Node.js 22 or newer.
 ```sh
 npm install
 npm run package
-code --install-extension moonpine-theme-1.0.0.vsix
+code --install-extension moonpine-theme-1.0.1.vsix
 ```
 
 ## Change the colors

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Moved the project to [AlzyWelzy/moonpine-theme](https://github.com/AlzyWelzy/moonpine-theme).
+
 ## 1.0.0
 
 - First public release, under the 0BSD license.

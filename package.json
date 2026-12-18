@@ -2,17 +2,17 @@
   "name": "moonpine-theme",
   "displayName": "Moonpine Theme",
   "description": "A calm, free and open source theme with sixteen variants, custom accents and matching file and toolbar icons.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "moonpine",
   "license": "0BSD",
   "repository": {
     "type": "git",
-    "url": "https://github.com/amit-rajpoot/moonpine-theme.git"
+    "url": "https://github.com/AlzyWelzy/moonpine-theme.git"
   },
   "bugs": {
-    "url": "https://github.com/amit-rajpoot/moonpine-theme/issues"
+    "url": "https://github.com/AlzyWelzy/moonpine-theme/issues"
   },
-  "homepage": "https://github.com/amit-rajpoot/moonpine-theme#readme",
+  "homepage": "https://github.com/AlzyWelzy/moonpine-theme#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
